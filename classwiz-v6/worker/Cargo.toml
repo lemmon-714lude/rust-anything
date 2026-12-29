@@ -1,0 +1,26 @@
+[package]
+name = "classwiz-v6-worker"
+version = "6.0.0"
+edition = "2021"
+description = "ClassWiz Offline Emulator v6 - Rust/WebAssembly engine worker (engine wrapper, offline shim, Comlink server)"
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.131"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+serde_json = "1"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "DedicatedWorkerGlobalScope",
+  "MessageChannel",
+  "MessageEvent",
+  "MessagePort",
+  "WorkerGlobalScope",
+  "console",
+]
